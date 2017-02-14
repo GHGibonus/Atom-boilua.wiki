@@ -8,7 +8,7 @@ This page tracks the features present in Atom-boilua, this is meant to be exhaus
 [Documentation scrapping](#documentation-scrapping)   
 [luacompleterc file generation](#luacompleterc-file-generation)   
 [Automatic luacompleterc update](#automatic-luacompleterc-update)   
-[Modding snippets provider](#modding-snippets-provider)
+[Modding snippets provider](#modding-snippets-provider)   
 [Auto update.it deletion](#auto-updateit-deletion)   
 [Mod template creation](#mod-template-creation)   
 [Template importation to preexisting mods](#template-importation-to-preexisting-mods)   
