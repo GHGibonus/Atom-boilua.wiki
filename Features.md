@@ -2,6 +2,18 @@
 
 This page tracks the features present in Atom-boilua, this is meant to be exhaustive and precise. If it doesn't reflect the actual state of the program, it is a bug, please report it.
 
+**Index**
+
+[Isaac game files location discovery](#Isaac)   
+[Documentation scrapping](#Documentation)   
+[luacompleterc file generation](#luacompleterc)   
+[Automatic luacompleterc update](#Automatic)   
+[Auto update.it deletion](#Auto)   
+[Mod template creation](#Mod)   
+[Template importation to preexisting mods](#Template)   
+[Game launcher & Extra commands](#Game)   
+[Log Monitoring](#Log)
+
 ==
 
 ## Isaac game files location discovery
@@ -115,7 +127,32 @@ If you open the mod creator tool while inside a preexisting mod, the importer sh
 The "Atom boilua: Launch game" command should let the user launch the game from within the editor. In addition, custom commands specified by the user should be executed. Commands should be executed with proper space escaping and quoting.
 
 ### Files
- - the "idelike" directory
+ - `lib/idelike/index.coffee`
+ - `lib/idelike/game_launcher.coffee`
 
 ### Validation
 Open atom, and run the "Atom boilua: Launch game" command (default key is f6). If Isaac launched through Steam, and that all additional commands were executed properly, the test passed. The "Additional commands" must at least contain two commands, and a make use of space escaping using backslashes and quotation marks.
+
+== 
+
+## Log Monitoring
+When the game is launched through the "Atom boilua: Launch game" command, Atom-boilua starts monitoring the isaac log file for error messages. When one comes up, the editor can adopt one of three behaviors depending on the circumstance:
+1. The file where the  error occurred is currently opened: in this case, the editor displays an error message, takes the window focus, and jumps at the line where the error occured.
+2. The file where the  error occurred is in the same mod directory as the currently opened file: In this case, the editor opens the given file and repeats the steps described above.
+3. The file is in another mod folder: In this case, the editor does not take focus, but shows a warning message, in which a button letting you jump to the broken file is displayed. If you click that button, the step explained above takes course.
+
+The error detection mechanism tries to be clever about when to detect errors. Notably, if the error comes from a callback which is called repetitively, it is suspended until the file where the error occurred gets modified and saved. It also waits a bit before resuming so the user can reload the mod through the dropdown console.
+
+### Files
+ - `lib/idelike/game_launcher.coffee`
+ - `lib/idelike/isaac_log_observer.coffee`
+ - `lib/idelike/log_observer.coffee`
+ - `lib/idelike/index.coffee`
+ - `lib/idelike/isaac_error_handler.coffee`
+
+### Validation
+1. Make a mod with a simple callback with an error that only triggers when the callback is called (typically, try to call an non-existing function)
+2. Start the game through the "Atom boilua: Launch game" command. Start a run, monitor the log file through a third party tool. Observe what happen when an error shows up.
+    - When you have the erroneous file open, the editor should take focus, move your cursor to the faulty line, make a little blinking animation and show details about what happen.
+    - When you have a file open in the same mod directory as the one where the issue came out, the editor should take focus, switch to the file causing issue, move your cursor to the faulty line, make a little blinking animation and show details about what happen.
+    - Finally, when you have a file in another mod directory open, the editor should not take focus. It should however display a notification with a button called `Jump to file`. When you hit that button, the behavior described above should be seen.
