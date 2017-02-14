@@ -11,7 +11,7 @@ There is currently no real code checking going on, but here are some general gui
     - Use 4 spaces for tabs.
     - Do not go beyond the 80th character column.
     - Use return statements rather than writing your return variable at the end of the function.
-    - Always use parenthesis for function calls. (Exception being if you are writing views extending the space-pen-view classes)
+    - Always use parenthesis for function calls AND function definitions. (Exception being if you are writing views extending the space-pen-view classes)
     - Comment all functions that have more than 5 lines of code.
     - Use classes properly.
 
