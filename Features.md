@@ -8,6 +8,7 @@ This page tracks the features present in Atom-boilua, this is meant to be exhaus
 [Documentation scrapping](#documentation-scrapping)   
 [luacompleterc file generation](#luacompleterc-file-generation)   
 [Automatic luacompleterc update](#automatic-luacompleterc-update)   
+[Modding snippets provider](#modding-snippets-provider)
 [Auto update.it deletion](#auto-updateit-deletion)   
 [Mod template creation](#mod-template-creation)   
 [Template importation to preexisting mods](#template-importation-to-preexisting-mods)   
@@ -76,6 +77,18 @@ Using a Python debugger, call directly `scraper.py` giving it as argument the lo
  - Delete the luacompleterc file and open a new file inside the Isaac mod folder. If a blue information notification pop-ups, it is a success.
  - Add a file in the Isaac API documentation folder and then delete it; Open a file in the mod folder using Atom; If the notifications shows, it is a success.
  - To validate the package's update detection, do the same as above, but with the Atom-boilua package folder.
+
+==
+
+## Modding snippets provider
+Adds some snippets to the suggested autocompletions when editing within a mod folder lua files.
+
+### Files
+`lib/provider.coffee`
+
+### Validation
+1. Open a lua file in the mod folder and start typing "forentity...". If the `for i, ent in ipair...` suggestion shows up: Success!
+2. Now make sure it is not polluting every lua projects, even outside of the mod folder: do the same in a lua file outside of the mod folder and see if you get the suggestion. If you don't, this is a success.
 
 ==
 
