@@ -4,15 +4,15 @@ This page tracks the features present in Atom-boilua, this is meant to be exhaus
 
 **Index**
 
-[Isaac game files location discovery](#Isaac)   
-[Documentation scrapping](#Documentation)   
-[luacompleterc file generation](#luacompleterc)   
-[Automatic luacompleterc update](#Automatic)   
-[Auto update.it deletion](#Auto)   
-[Mod template creation](#Mod)   
-[Template importation to preexisting mods](#Template)   
-[Game launcher & Extra commands](#Game)   
-[Log Monitoring](#Log)
+[Isaac game files location discovery](#isaac-game-files-location-discovery)   
+[Documentation scrapping](#documentation-scrapping)   
+[luacompleterc file generation](#luacompleterc-file-generation)   
+[Automatic luacompleterc update](#automatic-luacompleterc-update)   
+[Auto update.it deletion](#auto-updateit-deletion)   
+[Mod template creation](#mod-template-creation)   
+[Template importation to preexisting mods](#template-importation-to-preexisting-mods)   
+[Game launcher & Extra commands](#game-launcher--extra-commands)   
+[Log Monitoring](#log-monitoring)
 
 ==
 
